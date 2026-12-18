@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/uploads/images"
+method: POST
+headers:
+  Authorization: Bearer {{token}}
+body:
+  type: formdata
+  content:
+    - type: file
+      key: images
+      src: []
+scripts:
+  - type: afterResponse
+    code: |-
+      if (pm.response.code === 201) {
+        const img = pm.response.json().data[0];
+        pm.environment.set('imageUrl', img.url);
+        pm.environment.set('imagePublicId', img.publicId);
+        pm.test('Uploaded to Cloudinary', () => pm.expect(img.url).to.include('cloudinary'));
+      } else {
+        pm.test('No file chosen -> NO_FILES (OK, default photo will be used)', () => pm.expect(pm.response.json().error.code).to.eql('NO_FILES'));
+      }
+order: 1000

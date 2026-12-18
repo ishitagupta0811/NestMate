@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-cream text-ink font-sans antialiased;
+}
+
+/* Links and other clickable things also get a keyboard focus ring */
+a:focus-visible {
+  @apply rounded-lg outline-none ring-2 ring-primary ring-offset-2;
+}
+
+/* Reusable classes, so the same Tailwind list isn't repeated in every file.
+   Example: <button className="btn btn-primary"> */
+@layer components {
+  /* focus-visible: a clear ring when moving with the keyboard (Tab), not on mouse clicks */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold
+      transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60
+      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2;
+  }
+  .btn-primary {
+    @apply bg-primary text-white hover:brightness-95;
+  }
+  .btn-outline {
+    @apply border border-ink/15 bg-white text-ink hover:bg-ink/5;
+  }
+  .btn-ghost {
+    @apply text-ink/70 hover:bg-ink/5 hover:text-ink;
+  }
+  .btn-danger {
+    @apply bg-red-600 text-white hover:bg-red-700;
+  }
+  .input {
+    @apply w-full rounded-xl border border-ink/15 bg-white px-3 py-2.5 text-sm outline-none
+      focus:border-primary focus:ring-2 focus:ring-primary/20;
+  }
+  .input-error {
+    @apply border-red-400 focus:border-red-500 focus:ring-red-200;
+  }
+  .card {
+    @apply rounded-2xl bg-white shadow-sm ring-1 ring-ink/5;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium;
+  }
+  .page {
+    @apply mx-auto w-full max-w-6xl px-4 py-8;
+  }
+}

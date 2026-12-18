@@ -1,0 +1,3 @@
+$kind: collection
+description: Choose image file(s) in Body -> form-data -> "images" before sending. If skipped, Create Listing uses a default stock photo.
+order: 3000

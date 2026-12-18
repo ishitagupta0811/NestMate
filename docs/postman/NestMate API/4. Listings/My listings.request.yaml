@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/listings/mine"
+method: GET
+headers:
+  Authorization: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 200', () => pm.response.to.have.status(200));
+      const l = pm.response.json().data[0];
+      pm.test('Has stats', () => { pm.expect(l).to.have.property('views'); pm.expect(l).to.have.property('contactReveals'); });
+      pm.test('Contact reveal counted', () => pm.expect(l.contactReveals).to.eql(1));
+order: 7000

@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/listings/{{listingId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+      "rent": 15500
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 200', () => pm.response.to.have.status(200));
+      const l = pm.response.json().data;
+      pm.test('Rent changed, amenities kept', () => { pm.expect(l.rent).to.eql(15500); pm.expect(l.amenities.length).to.eql(3); });
+order: 8000

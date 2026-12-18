@@ -1,0 +1,9 @@
+# Use this workspace to collaborate
+workspace:
+  id: ecb1ca5e-5e24-4c44-8a35-df90fbdfa78f
+
+localResources:
+  collections:
+    - ../NestMate API
+  environments:
+    - ../NestMate Local.environment.yaml

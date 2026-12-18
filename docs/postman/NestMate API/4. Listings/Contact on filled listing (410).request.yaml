@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{baseUrl}}/listings/{{listingId}}/contact"
+method: GET
+headers:
+  Authorization: Bearer {{token2}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 410', () => pm.response.to.have.status(410));
+      pm.test('Error code LISTING_FILLED', () => pm.expect(pm.response.json().error.code).to.eql('LISTING_FILLED'));
+order: 11000

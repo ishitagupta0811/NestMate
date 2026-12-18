@@ -1,0 +1,18 @@
+name: NestMate Local
+values:
+  - key: baseUrl
+    value: 'http://localhost:5000/api'
+  - key: email
+    value: ''
+  - key: password
+    value: Secret123
+  - key: token
+    value: ''
+  - key: token2
+    value: ''
+  - key: listingId
+    value: ''
+  - key: imageUrl
+    value: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1000&q=70'
+  - key: imagePublicId
+    value: ''

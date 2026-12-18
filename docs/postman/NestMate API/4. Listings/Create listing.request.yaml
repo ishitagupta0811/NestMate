@@ -1,0 +1,50 @@
+$kind: http-request
+url: "{{baseUrl}}/listings"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+      "title": "Sunny private room in 3BHK near Sony Signal",
+      "description": "Looking for a working professional to join two of us. Quiet flat, great light, close to the metro.",
+      "city": "Bangalore",
+      "locality": "Koramangala 4th Block",
+      "bhk": "3BHK",
+      "roomType": "private",
+      "furnishing": "semi",
+      "rent": 14500,
+      "deposit": 30000,
+      "availableFrom": "2027-06-01",
+      "currentFlatmates": 2,
+      "preferences": {
+        "gender": "any",
+        "food": "non_veg_ok",
+        "petFriendly": true,
+        "smokingAllowed": false,
+        "wfhFriendly": true
+      },
+      "amenities": [
+        "wifi",
+        "washing_machine",
+        "fridge"
+      ],
+      "images": [
+        {
+          "url": "{{imageUrl}}",
+          "publicId": "{{imagePublicId}}"
+        }
+      ],
+      "contactPhone": "9876543210",
+      "whatsappAvailable": true
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 201', () => pm.response.to.have.status(201));
+      const l = pm.response.json().data;
+      pm.environment.set('listingId', l._id);
+      pm.test('Starts active with 0 views', () => { pm.expect(l.status).to.eql('active'); pm.expect(l.views).to.eql(0); });
+order: 4000

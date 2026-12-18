@@ -1,0 +1,2 @@
+$kind: collection
+description: All NestMate API requests. 1) Run `npm run seed` first (creates the demo users). 2) Select the "NestMate Local" environment. 3) Run the folders in order. Tokens and the new listing id are saved automatically.

@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{baseUrl}}/listings/{{listingId}}/contact"
+method: GET
+headers:
+  Authorization: Bearer {{token2}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 200', () => pm.response.to.have.status(200));
+      pm.test('Phone revealed', () => pm.expect(pm.response.json().data.contactPhone).to.match(/^[6-9]\d{9}$/));
+order: 6000

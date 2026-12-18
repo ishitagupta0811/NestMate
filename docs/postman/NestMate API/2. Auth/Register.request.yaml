@@ -1,0 +1,26 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "name": "Ishita Gupta",
+      "email": "{{email}}",
+      "password": "{{password}}",
+      "phone": "9876543210"
+    }
+scripts:
+  - type: beforeRequest
+    code: |-
+      // New random email each run, so it can be re-run
+      pm.environment.set('email', `user${Date.now()}@example.com`);
+  - type: afterResponse
+    code: |-
+      pm.test('Status 201', () => pm.response.to.have.status(201));
+      const body = pm.response.json();
+      pm.test('No password in response', () => pm.expect(body.data.user.passwordHash).to.be.undefined);
+      pm.environment.set('token', body.data.token);
+order: 1000

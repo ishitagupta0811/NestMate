@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="Animated request flow: React app to Express API to MongoDB Atlas and Cloudinary">
+  <style>
+    .box { fill: #fff; stroke: #E5E7EB; stroke-width: 2; }
+    .h { font: 700 18px Georgia, serif; fill: #1F2937; }
+    .s { font: 13px 'Segoe UI', Arial, sans-serif; fill: #6B7280; }
+    .lane { fill: none; stroke: #E2725B; stroke-width: 2.5; stroke-dasharray: 6 7; animation: dash 1.2s linear infinite; opacity: .55; }
+    .lane.back { stroke: #7FA88A; animation-direction: reverse; }
+    @keyframes dash { to { stroke-dashoffset: -26 } }
+    .lbl { font: 600 12px 'Segoe UI', Arial, sans-serif; fill: #E2725B; }
+    .lbl.back { fill: #5F8A6B; }
+    .mw { font: 600 11px 'Segoe UI', Arial, sans-serif; fill: #374151; }
+    .pulse { animation: pulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes pulse { 0%,100% { opacity: .9 } 50% { opacity: .35 } }
+    @media (prefers-reduced-motion: reduce) { .lane, .pulse { animation: none } }
+  </style>
+  <rect width="1200" height="300" rx="20" fill="#FAF7F2"/>
+
+  <!-- React -->
+  <rect class="box" x="30" y="70" width="230" height="150" rx="16"/>
+  <circle cx="62" cy="102" r="12" fill="#61DAFB" class="pulse"/>
+  <text x="84" y="108" class="h">React app</text>
+  <text x="50" y="140" class="s">Vite · Tailwind · Router</text>
+  <text x="50" y="162" class="s">Framer Motion animations</text>
+  <text x="50" y="184" class="s">axios + JWT interceptor</text>
+
+  <!-- API -->
+  <rect class="box" x="430" y="40" width="340" height="210" rx="16"/>
+  <circle cx="462" cy="72" r="12" fill="#68A063" class="pulse"/>
+  <text x="484" y="78" class="h">Express 5 API</text>
+  <g transform="translate(450 96)">
+    <rect width="96" height="26" rx="13" fill="#FDECE7"/><text x="14" y="17" class="mw">helmet · cors</text>
+    <rect x="104" width="92" height="26" rx="13" fill="#FDECE7"/><text x="116" y="17" class="mw">rate limit</text>
+    <rect x="204" width="96" height="26" rx="13" fill="#FDECE7"/><text x="218" y="17" class="mw">JWT auth</text>
+    <rect y="36" width="120" height="26" rx="13" fill="#E7F0E9"/><text x="14" y="53" class="mw">Zod validation</text>
+    <rect x="128" y="36" width="172" height="26" rx="13" fill="#E7F0E9"/><text x="142" y="53" class="mw">controllers · owner checks</text>
+    <rect y="72" width="300" height="26" rx="13" fill="#F3F4F6"/><text x="14" y="89" class="mw">one error handler → { success, error: { code, message } }</text>
+  </g>
+
+  <!-- MongoDB -->
+  <rect class="box" x="940" y="30" width="230" height="110" rx="16"/>
+  <circle cx="972" cy="62" r="12" fill="#47A248" class="pulse"/>
+  <text x="994" y="68" class="h">MongoDB Atlas</text>
+  <text x="960" y="98" class="s">Mongoose models · indexes</text>
+  <text x="960" y="120" class="s">users · listings</text>
+
+  <!-- Cloudinary -->
+  <rect class="box" x="940" y="165" width="230" height="105" rx="16"/>
+  <circle cx="972" cy="197" r="12" fill="#3448C5" class="pulse"/>
+  <text x="994" y="203" class="h">Cloudinary</text>
+  <text x="960" y="233" class="s">photos in nestmate/&lt;userId&gt;/</text>
+  <text x="960" y="253" class="s">DB stores only URL + id</text>
+
+  <!-- lanes -->
+  <path id="req" class="lane" d="M260 125 H430"/>
+  <path id="res" class="lane back" d="M430 165 H260"/>
+  <text x="300" y="115" class="lbl">HTTPS + Bearer token</text>
+  <text x="318" y="185" class="lbl back">JSON response</text>
+  <path id="db" class="lane" d="M770 100 C 850 100, 860 85, 940 85"/>
+  <path id="img" class="lane" d="M770 200 C 850 200, 860 218, 940 218"/>
+
+  <!-- travelling dots -->
+  <circle r="7" fill="#E2725B"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#req"/></animateMotion></circle>
+  <circle r="7" fill="#7FA88A"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite"><mpath href="#res"/></animateMotion></circle>
+  <circle r="6" fill="#47A248"><animateMotion dur="1.8s" begin=".6s" repeatCount="indefinite"><mpath href="#db"/></animateMotion></circle>
+  <circle r="6" fill="#3448C5"><animateMotion dur="1.8s" begin="1.4s" repeatCount="indefinite"><mpath href="#img"/></animateMotion></circle>
+</svg>

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-label="NestMate: find a room in a flat you'll actually like">
+  <style>
+    .title { font: 700 76px Georgia, 'Times New Roman', serif; fill: #1F2937; }
+    .accent { fill: #E2725B; }
+    .tag { font: 500 24px 'Segoe UI', Inter, Arial, sans-serif; fill: #4B5563; opacity: 0; }
+    .t1 { animation: cycle 9s infinite 0s; }
+    .t2 { animation: cycle 9s infinite 3s; }
+    .t3 { animation: cycle 9s infinite 6s; }
+    @keyframes cycle { 0%,2% {opacity:0; transform: translateY(8px)} 6%,30% {opacity:1; transform: translateY(0)} 34%,100% {opacity:0; transform: translateY(-8px)} }
+    .pill { font: 600 15px 'Segoe UI', Arial, sans-serif; fill: #5F8A6B; }
+    .blob { animation: drift 12s ease-in-out infinite alternate; transform-origin: 950px 170px; }
+    @keyframes drift { from { transform: translate(0,0) scale(1) } to { transform: translate(-40px,20px) scale(1.12) } }
+    .house { animation: bob 3s ease-in-out infinite; }
+    @keyframes bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
+    .card { animation: float 6s ease-in-out infinite; }
+    .c2 { animation-delay: -2s } .c3 { animation-delay: -4s }
+    @keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-12px) } }
+    .price { font: 700 20px Georgia, serif; fill: #1F2937; }
+    .muted { font: 13px 'Segoe UI', Arial, sans-serif; fill: #6B7280; }
+    .chip { font: 600 11px 'Segoe UI', Arial, sans-serif; fill: #5F8A6B; }
+    @media (prefers-reduced-motion: reduce) { .blob,.house,.card,.t1,.t2,.t3 { animation: none } .t1 { opacity: 1 } }
+  </style>
+  <defs>
+    <radialGradient id="g" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#E2725B" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#E2725B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ph1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3D9CF"/><stop offset="1" stop-color="#E2725B"/></linearGradient>
+    <linearGradient id="ph2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DCEBDF"/><stop offset="1" stop-color="#7FA88A"/></linearGradient>
+    <linearGradient id="ph3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E5E7EB"/><stop offset="1" stop-color="#9CA3AF"/></linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#1F2937" flood-opacity=".12"/></filter>
+  </defs>
+
+  <rect width="1200" height="340" rx="24" fill="#FAF7F2"/>
+  <circle class="blob" cx="950" cy="170" r="260" fill="url(#g)"/>
+
+  <!-- logo + title -->
+  <g transform="translate(60 70)"><g class="house">
+    <path d="M6 30 L30 8 L54 30 V58 a4 4 0 0 1 -4 4 H10 a4 4 0 0 1 -4 -4 Z" fill="none" stroke="#E2725B" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M23 62 V42 h14 v20" fill="none" stroke="#E2725B" stroke-width="5" stroke-linejoin="round"/>
+  </g></g>
+  <text x="132" y="128" class="title">Nest<tspan class="accent">Mate</tspan></text>
+
+  <rect x="62" y="160" width="184" height="30" rx="15" fill="#E7F0E9"/>
+  <text x="80" y="181" class="pill">No brokers · No fees</text>
+
+  <text x="62" y="240" class="tag t1">Find a room in a flat you'll actually like.</text>
+  <text x="62" y="240" class="tag t2">Real filters: veg, pets, WFH, budget, gender.</text>
+  <text x="62" y="240" class="tag t3">One tap to WhatsApp the owner.</text>
+
+  <text x="62" y="292" class="muted">MongoDB · Express · React · Node.js · built with Code0</text>
+
+  <!-- floating listing cards -->
+  <g class="card " filter="url(#sh)">
+    <g transform="translate(700 46)">
+      <rect width="155" height="175" rx="14" fill="#fff"/>
+      <path d="M0 14 a14 14 0 0 1 14 -14 h127 a14 14 0 0 1 14 14 v76 h-155 Z" fill="url(#ph1)"/>
+      <text x="12" y="116" class="price">₹14,500<tspan class="muted" font-size="11"> /mo</tspan></text>
+      <text x="12" y="136" class="muted" font-size="12">Koramangala, Bangalore</text>
+      <rect x="12" y="146" width="74" height="18" rx="9" fill="#E7F0E9"/><text x="21" y="159" class="chip">Veg only</text>
+    </g>
+  </g>
+  <g class="card c2" filter="url(#sh)">
+    <g transform="translate(868 104)">
+      <rect width="155" height="175" rx="14" fill="#fff"/>
+      <path d="M0 14 a14 14 0 0 1 14 -14 h127 a14 14 0 0 1 14 14 v76 h-155 Z" fill="url(#ph2)"/>
+      <text x="12" y="116" class="price">₹11,000<tspan class="muted" font-size="11"> /mo</tspan></text>
+      <text x="12" y="136" class="muted" font-size="12">Hinjewadi, Pune</text>
+      <rect x="12" y="146" width="67" height="18" rx="9" fill="#E7F0E9"/><text x="21" y="159" class="chip">Pets OK</text>
+    </g>
+  </g>
+  <g class="card c3" filter="url(#sh)">
+    <g transform="translate(1036 62)">
+      <rect width="155" height="175" rx="14" fill="#fff"/>
+      <path d="M0 14 a14 14 0 0 1 14 -14 h127 a14 14 0 0 1 14 14 v76 h-155 Z" fill="url(#ph3)"/>
+      <text x="12" y="116" class="price">₹13,000<tspan class="muted" font-size="11"> /mo</tspan></text>
+      <text x="12" y="136" class="muted" font-size="12">Gachibowli, Hyderabad</text>
+      <rect x="12" y="146" width="39" height="18" rx="9" fill="#E7F0E9"/><text x="21" y="159" class="chip">WFH</text>
+    </g>
+  </g>
+</svg>

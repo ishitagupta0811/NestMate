@@ -1,0 +1,13 @@
+$kind: http-request
+name: Refresh (too soon -> 429)
+url: "{{baseUrl}}/listings/{{listingId}}/refresh"
+method: PATCH
+headers:
+  Authorization: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 429', () => pm.response.to.have.status(429));
+      pm.test('Error code REFRESH_TOO_SOON', () => pm.expect(pm.response.json().error.code).to.eql('REFRESH_TOO_SOON'));
+      pm.test('Tells when it is allowed', () => pm.expect(pm.response.json().error.details.nextAllowedAt).to.be.a('string'));
+order: 9000

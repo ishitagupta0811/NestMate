@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{baseUrl}}/listings?city=Bangalore&maxRent=15000&pets=true&sort=rent_asc"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 200', () => pm.response.to.have.status(200));
+      const r = pm.response.json().data;
+      pm.test('All match the filters', () => r.forEach(l => { pm.expect(l.city).to.eql('Bangalore'); pm.expect(l.rent).to.be.at.most(15000); pm.expect(l.preferences.petFriendly).to.eql(true); }));
+      pm.test('Sorted by rent ascending', () => { for (let i = 1; i < r.length; i++) pm.expect(r[i].rent).to.be.at.least(r[i-1].rent); });
+order: 2000

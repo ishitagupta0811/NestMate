@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{baseUrl}}/listings/{{listingId}}"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 200', () => pm.response.to.have.status(200));
+      const l = pm.response.json().data;
+      pm.test('Phone is hidden', () => pm.expect(l.contactPhone).to.be.undefined);
+      pm.test('Owner name populated', () => pm.expect(l.owner.name).to.be.a('string'));
+order: 5000
