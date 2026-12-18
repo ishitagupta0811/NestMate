@@ -16,7 +16,7 @@
 ![Postman](https://img.shields.io/badge/Postman-31_requests_·_61_checks-FF6C37?style=flat-square&logo=postman&logoColor=white)
 ![Built with Code0](https://img.shields.io/badge/AI_pair-Code0-E2725B?style=flat-square)
 
-[![Watch the demo video](https://img.shields.io/badge/▶%20Watch%20the%20demo%20video-E2725B?style=for-the-badge&logo=googledrive&logoColor=white)](PASTE_DRIVE_LINK_HERE)
+[![Watch the demo video](https://img.shields.io/badge/▶%20Watch%20the%20demo%20video-E2725B?style=for-the-badge&logo=googledrive&logoColor=white)](https://drive.google.com/file/d/14EPBqXr85DKalmh2K9Ovnj8T9Yozqz_F/view?usp=sharing)
 
 **[📸 Screenshots](#-screenshots--demo)** · **[✨ Features](#-features)** · **[🏗️ Architecture](#️-architecture)** · **[🚀 Run it](#-setup--installation)** · **[🤖 Code0 story](#-ai-development-experience-code0)**
 
@@ -298,7 +298,7 @@ npm run dev        # API on http://localhost:5000  +  website on http://localhos
 
 <!-- DEMO VIDEO: replace PASTE_DRIVE_LINK_HERE (twice in this file) with the Google Drive link.
      In Drive: Share → General access → "Anyone with the link" → Viewer. -->
-[![Watch the demo video](https://img.shields.io/badge/▶%20Watch%20the%20demo%20video-E2725B?style=for-the-badge&logo=googledrive&logoColor=white)](PASTE_DRIVE_LINK_HERE)
+[![Watch the demo video](https://img.shields.io/badge/▶%20Watch%20the%20demo%20video-E2725B?style=for-the-badge&logo=googledrive&logoColor=white)](https://drive.google.com/file/d/14EPBqXr85DKalmh2K9Ovnj8T9Yozqz_F/view?usp=sharing)
 
 <sub>About 6 minutes: UI walkthrough · live MongoDB Atlas data · a look at the code, tests and Code0</sub>
 
